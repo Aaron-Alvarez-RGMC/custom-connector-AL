@@ -3,6 +3,9 @@
 // posting date and the link back to the order (orderNo) and the customer PO number (externalDocumentNo).
 // Join to Sales Invoice Lines on no = documentNo. Amount, Amount Including VAT, Invoice Discount Amount, Closed,
 // Cancelled and Corrective are FlowFields, so they are calculated per record below.
+// yourReference (the SI number), grNo (goods receipt number) and drNo (DR number) feed the Summary for Counter Receipt
+// report. grNo and drNo are fields 50250 / 50251 that the RGMC Business Central Ext adds to this table; they are read by
+// field number so this app does not depend on that extension, and stay blank if the field is missing.
 
 using Microsoft.Sales.History;
 
@@ -47,6 +50,21 @@ page 51010 "RGMC Sales Invoice Header API"
             field(externalDocumentNo; Rec."External Document No.")
             {
                 Caption = 'externalDocumentNo';
+                Editable = false;
+            }
+            field(yourReference; Rec."Your Reference")
+            {
+                Caption = 'yourReference';
+                Editable = false;
+            }
+            field(grNo; GRNo)
+            {
+                Caption = 'grNo';
+                Editable = false;
+            }
+            field(drNo; DRNo)
+            {
+                Caption = 'drNo';
                 Editable = false;
             }
 
@@ -161,8 +179,24 @@ page 51010 "RGMC Sales Invoice Header API"
     begin
         Rec.CalcFields(Amount, "Amount Including VAT", "Invoice Discount Amount", Cancelled, Corrective, Closed);
         CurrentCompanyName := CompanyName();
+        GRNo := ExtensionFieldText(50250);
+        DRNo := ExtensionFieldText(50251);
+    end;
+
+    local procedure ExtensionFieldText(FieldNo: Integer): Text[20]
+    var
+        RecRef: RecordRef;
+        FldRef: FieldRef;
+    begin
+        RecRef.GetTable(Rec);
+        if not RecRef.FieldExist(FieldNo) then
+            exit('');
+        FldRef := RecRef.Field(FieldNo);
+        exit(CopyStr(Format(FldRef.Value), 1, 20));
     end;
 
     var
         CurrentCompanyName: Text[30];
+        GRNo: Text[20];
+        DRNo: Text[20];
 }
