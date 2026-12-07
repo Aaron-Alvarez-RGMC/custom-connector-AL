@@ -4,7 +4,9 @@
 // the assignments. Confirm first which permission set that user already holds; if it is SUPER this is not needed.
 // 1.0.4.1 adds the SBIC AR / warehouse report sources: customer, G/L and bank ledgers, credit memos, open invoices /
 // credit memos / return orders, general journal lines, return receipt headers and purchase receipts.
+// 1.0.4.3 adds the sales order archive header with ship-to (cancelled orders' branch).
 
+using Microsoft.Sales.Archive;
 using Microsoft.Sales.History;
 using Microsoft.Sales.Document;
 using Microsoft.Sales.Customer;
@@ -44,6 +46,7 @@ permissionset 51026 "RGMC CC SBIC"
         tabledata "Return Receipt Header" = R,
         tabledata "Purch. Rcpt. Header" = R,
         tabledata "Purch. Rcpt. Line" = R,
+        tabledata "Sales Header Archive" = R,
         tabledata "RGMC Sales Rep Assignment" = RIMD,
         table "RGMC Sales Rep Assignment" = X,
         page "RGMC Sales Shipment Header API" = X,
@@ -69,5 +72,6 @@ permissionset 51026 "RGMC CC SBIC"
         page "RGMC Gen Journal Line API" = X,
         page "RGMC Return Receipt Header API" = X,
         page "RGMC Purch Rcpt Header API" = X,
-        page "RGMC Purch Rcpt Line API" = X;
+        page "RGMC Purch Rcpt Line API" = X,
+        page "RGMC Sales Hdr Archive API" = X;
 }
