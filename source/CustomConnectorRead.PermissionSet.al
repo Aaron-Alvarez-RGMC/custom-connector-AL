@@ -4,7 +4,9 @@
 // the assignments. Confirm first which permission set that user already holds; if it is SUPER this is not needed.
 // 1.0.4.1 adds the SBIC AR / warehouse report sources: customer, G/L and bank ledgers, credit memos, open invoices /
 // credit memos / return orders, general journal lines, return receipt headers and purchase receipts.
-// 1.0.4.3 adds the sales order archive header with ship-to (cancelled orders' branch).
+// 1.0.4.3 adds the sales order archive header with ship-to (cancelled orders' branch). 1.0.4.4 adds the Customer Card
+// fields on page 51017. Contact and Shipping Agent Services (read) are new: BC shows Copy Sell-to Addr. to Qte From and
+// Shipping Agent Code / Shipping Time only to users who can read them (AccessByPermission).
 
 using Microsoft.Sales.Archive;
 using Microsoft.Sales.History;
@@ -18,6 +20,8 @@ using Microsoft.Finance.GeneralLedger.Ledger;
 using Microsoft.Finance.GeneralLedger.Journal;
 using Microsoft.Bank.Ledger;
 using Microsoft.Purchases.History;
+using Microsoft.CRM.Contact;
+using Microsoft.Foundation.Shipping;
 
 permissionset 51026 "RGMC CC SBIC"
 {
@@ -32,6 +36,8 @@ permissionset 51026 "RGMC CC SBIC"
         tabledata "Sales Line" = R,
         tabledata "Ship-to Address" = R,
         tabledata Customer = R,
+        tabledata Contact = R,
+        tabledata "Shipping Agent Services" = R,
         tabledata "Salesperson/Purchaser" = R,
         tabledata "Item Unit of Measure" = R,
         tabledata "Item Reference" = R,
