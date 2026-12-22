@@ -29,3 +29,4 @@ $RECYCLE.BIN/
 test-item-attributes.ps1
 test-rgmc-bc-api-item-attributes.ps1
 test-return-receipt-line-extended.ps1
+test-deleted-sales-docs.ps1

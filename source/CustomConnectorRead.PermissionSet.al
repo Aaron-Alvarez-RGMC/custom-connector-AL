@@ -7,6 +7,9 @@
 // 1.0.4.3 adds the sales order archive header with ship-to (cancelled orders' branch). 1.0.4.4 adds the Customer Card
 // fields on page 51017. Contact and Shipping Agent Services (read) are new: BC shows Copy Sell-to Addr. to Qte From and
 // Shipping Agent Code / Shipping Time only to users who can read them (AccessByPermission).
+// 1.0.5.0 adds the deleted sales document log (table 51038, written by codeunit 51039 when a sales header or line is
+// deleted) and its API page 51040. Users who post or delete need nothing new: the logger inserts through the table's
+// inherent indirect permission.
 
 using Microsoft.Sales.Archive;
 using Microsoft.Sales.History;
@@ -53,6 +56,7 @@ permissionset 51026 "RGMC CC SBIC"
         tabledata "Purch. Rcpt. Header" = R,
         tabledata "Purch. Rcpt. Line" = R,
         tabledata "Sales Header Archive" = R,
+        tabledata "RGMC Deleted Sales Doc Log" = R,
         tabledata "RGMC Sales Rep Assignment" = RIMD,
         table "RGMC Sales Rep Assignment" = X,
         page "RGMC Sales Shipment Header API" = X,
@@ -79,5 +83,6 @@ permissionset 51026 "RGMC CC SBIC"
         page "RGMC Return Receipt Header API" = X,
         page "RGMC Purch Rcpt Header API" = X,
         page "RGMC Purch Rcpt Line API" = X,
-        page "RGMC Sales Hdr Archive API" = X;
+        page "RGMC Sales Hdr Archive API" = X,
+        page "RGMC Deleted Sales Doc API" = X;
 }
